@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard speed</title>
+    <style>
+       
+        *{
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            overflow: hidden;
+        }
+       body{
+        height: 100dvh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+       }
+        p{
+            letter-spacing: 1px;
+            font-size:40px;
+            
+            font-weight: 500;
+        }
+        .container{
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+        }   
+        .underline{
+            background-color: black;
+            height: 5px;
+            border-radius: 10px;
+            width: 100%;
+            animation: grow 2s forwards;
+            display: none;
+        }
+
+        @keyframes grow{
+            
+            from{
+                width: 0%;
+            }
+            to{
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="underline" id="line1"></div>   
+    <p></p>
+    <div class="underline" id="line2"></div>
+</div>
+
+<script>
+let element = document.querySelector("p"); 
+let str1 = "The Quick brown fox jump over the lazy dog";
+let str2 = "Pack my box with five dozen liquor jugs";
+let str3 = "A wizard’s job is to vex chumps quickly in fog";
+let str4 = "Typing fast requires practice, patience, and precision";
+let str5 = "Every good boy deserves fudge on Friday";
+let str6 = "She sells seashells by the seashore each Saturday";
+let str7 = "Bright vixens jump; dozy fowl quack";
+let str8 = "I quickly explained that many jobs involve typing";
+let str9 = "My fingers fly across the keyboard with ease";
+let str10 = "Just keep practicing to see your speed increase";
+let str11 = "Quietly, he typed the long document without error";
+let str12 = "Don’t stop now—you’re getting better with every word";
+let str13 = "Fast fingers feel fluid when frequently practiced";
+let str14 = "Jack quickly typed out his quirky new poem";
+let str15 = "Zebras zigzag across the grassy plains of Africa";
+let str16 = "Learning to type is like learning to play piano";
+let str17 = "Accuracy is more important than speed at first";
+let str18 = "Watch your fingers and trust your muscle memory";
+let str19 = "The lazy dog didn't mind the quick brown fox";
+let str20 = "You can break your typing record with focus and time";
+
+let array =[str1,str2,str3,str4,str5,str6,str7,str8,str9,str10,str11,str12,str13,str14,str15,str16,str17,str18,str19,str20];
+
+let randomnum = Math.floor(Math.random()*20);
+
+
+
+let str = array[randomnum].split("");
+
+index = 0
+str.forEach(e => {
+        let span = document.createElement("span");
+        span.innerHTML = e;
+        span.id = index;
+        index++;
+        element.appendChild(span)
+});
+
+ index = 0;
+
+document.addEventListener("keypress",(e)=>{
+    if(e.key==str[index]){
+        let letter=document.getElementById(index);
+        letter.style.color = "green";
+        letter.style.backgroundColor = "rgb(174, 197, 248)";
+        index++;
+    }else{
+        console.log("wrong")
+        let letter=document.getElementById(index);
+        letter.style.backgroundColor = "red";
+        index++;
+    }
+
+
+    if(index == str.length){
+            let line1 = document.getElementById("line1");
+            let line2 = document.getElementById("line2");
+            line1.style.display="block";
+            line2.style.display="block";
+
+            setInterval(()=>{
+                window.location.href="keyboard.html";
+            },3000)
+
+        }
+})
+
+</script>
+
+
+</body>
+</html>
